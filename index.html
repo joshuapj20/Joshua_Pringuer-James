@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Engineering Portfolio</title>
+  <title>Joshua Pringuer-James | Portfolio</title>
   <style>
     body {
       margin: 0;
@@ -40,6 +39,7 @@
       border-radius: 10px;
       box-shadow: 0 2px 12px #00000012;
     }
+    iframe { width: 100%; height: 700px; border: 1px solid #dde2e9; }
     a { color: #1761ac; }
     footer {
       text-align: center;
@@ -51,8 +51,8 @@
 <body>
 
 <header>
-  <h1>Your Name</h1>
-  <p>Engineering Undergraduate | Durham University</p>
+  <h1>Joshua Pringuer-James</h1>
+  <p>Electronic Engineering | Durham University</p>
   <nav>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
@@ -73,69 +73,82 @@
   <section id="projects">
     <h2>Selected Projects</h2>
 
-    <div class="project">
-      <h3>Flight Controller Development</h3>
-      <p>
-        Development and testing of a drone flight
-        control system using embedded technology.
-      </p>
-      <a href="https://github.com/">
-        View Project on GitHub
-      </a>
-    </div>
-
-    <div class="project">
-      <h3>Engineering Control Systems</h3>
-      <p>
-        Design and implementation of an automated
-        control system using data acquisition and
-        software-based control techniques.
-      </p>
-    </div>
-
-    <div class="project">
-      <h3>Technical Research and Analysis</h3>
-      <p>
-        University research, computational analysis
-        and engineering design work.
-      </p>
-    </div>
+    <div id="reports"><p>Loading reports...</p></div>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
     <p>
-      <a href="https://www.linkedin.com/">
-        LinkedIn
-      </a>
-      |
-      <a href="https://github.com/">
+      <a href="https://github.com/joshuapj20">
         GitHub
       </a>
     </p>
   </section>
 </main>
 
-<section id="engineering-report">
-  <h2>Engineering Project Report</h2>
+<footer>© 2026 Joshua Pringuer-James</footer>
 
-  <iframe
-    src="PRINGUER_JAMES_joshua_ENGI_2221.pdf"
-    width="100%"
-    height="900"
-    style="border: none;"
-    title="Engineering Project Report">
-  </iframe>
+<script>
+// Every PDF in the main folder of the repo is shown automatically.
+const REPO = "joshuapj20/Joshua_Pringuer-James";
 
-  <p>
-    <a href="PRINGUER_JAMES_joshua_ENGI_2221.pdf"
-       target="_blank">
-      View Full Report
-    </a>
-  </p>
-</section>
+// Optional titles: [text found in the filename, title, description]
+// Files not listed here use their filename as the title.
+const DETAILS = [
+  ["ENGI_2221", "Stress Concentrations", "Analytical and finite element analysis of stresses in an aircraft fuselage window and a notched strip."],
+  ["Miniaturised_antenna", "Miniaturised Antenna", "Group project."],
+  ["Electronics_and_Communications", "Electronics and Communications Coursework", ""],
+  ["ENGI2181", "ENGI 2181 Group Report", "Group project."],
+  ["ENGI_2191", "ENGI 2191 Report", ""]
+];
 
-<footer>© 2026 Your Name</footer>
+// Used only if GitHub's file list can't be reached.
+const FALLBACK = [
+  "PRINGUER_JAMES_joshua_ENGI_2221.pdf"
+];
+
+function show(files) {
+  const box = document.getElementById("reports");
+  box.textContent = "";
+  const rank = f => {
+    const i = DETAILS.findIndex(d => f.includes(d[0]));
+    return i < 0 ? DETAILS.length : i;
+  };
+  files.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  for (const file of files) {
+    const info = DETAILS[rank(file)];
+    const title = info ? info[1] : file.replace(/\.pdf$/i, "").replace(/_+/g, " ");
+    const url = encodeURIComponent(file);
+    const card = document.createElement("div");
+    card.className = "project";
+    const h = document.createElement("h3");
+    h.textContent = title;
+    card.append(h);
+    if (info && info[2]) {
+      const p = document.createElement("p");
+      p.textContent = info[2];
+      card.append(p);
+    }
+    const frame = document.createElement("iframe");
+    frame.loading = "lazy";
+    frame.title = title;
+    frame.src = url;
+    const p = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.textContent = "Open full report";
+    p.append(link);
+    card.append(frame, p);
+    box.append(card);
+  }
+}
+
+fetch("https://api.github.com/repos/" + REPO + "/contents/")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(items => show(items.map(i => i.name).filter(n => /\.pdf$/i.test(n))))
+  .catch(() => show(FALLBACK));
+</script>
 
 </body>
 </html>
