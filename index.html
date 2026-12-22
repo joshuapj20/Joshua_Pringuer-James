@@ -20,6 +20,7 @@
     }
     header h1 { font-size: 42px; margin: 0; }
     header p { color: #d4dce8; }
+    .contact a { color: white; margin: 0 10px; display: inline-block; }
     nav { margin-top: 25px; }
     nav a {
       color: white;
@@ -53,14 +54,27 @@
 <header>
   <h1>Joshua Pringuer-James</h1>
   <p>Electronic Engineering | Durham University</p>
+  <p class="contact">
+    <a href="mailto:joshu.pj4@gmail.com">joshu.pj4@gmail.com</a>
+    <a href="mailto:bqsq55@durham.ac.uk">bqsq55@durham.ac.uk</a>
+    <a href="https://www.linkedin.com/in/josh-pj-11a74936a">LinkedIn</a>
+    <a href="https://github.com/joshuapj20">GitHub</a>
+  </p>
   <nav>
+    <a href="#drone">Current Project</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
+  <section id="drone">
+    <h2>Current Project: Autonomous Drone</h2>
+    <p>
+      I am currently building an autonomous drone. The goal is an aircraft that can fly itself without a pilot at the controls. To do that, it has to sense its own position and orientation, decide how to move, and correct its motor speeds many times a second. The project brings together power electronics, sensors, embedded software and control theory. It is still in progress, and this section will be updated as the build progresses.
+    </p>
+  </section>
+
   <section id="about">
     <h2>About Me</h2>
     <p>
@@ -76,14 +90,6 @@
     <div id="reports"><p>Loading reports...</p></div>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      <a href="https://github.com/joshuapj20">
-        GitHub
-      </a>
-    </p>
-  </section>
 </main>
 
 <footer>© 2026 Joshua Pringuer-James</footer>
@@ -92,14 +98,15 @@
 // Every PDF in the main folder of the repo is shown automatically.
 const REPO = "joshuapj20/Joshua_Pringuer-James";
 
-// Optional titles: [text found in the filename, title, description]
+// Optional titles: [text found in the filename, title, summary]
 // Files not listed here use their filename as the title.
 const DETAILS = [
-  ["Miniaturised_antenna", "Miniaturised 2.4 GHz Bluetooth Antenna", "Group design project."],
-  ["Electronics_and_Communications", "Transistor Ladder Filter", "Electronics and Communications CAD coursework: design and simulation of a four-stage transistor ladder filter."],
-  ["ENGI2181", "Chaotic Oscillator Simulation", "Group project: simulation of a chaotic oscillator based on the Chua circuit in LTspice."],
-  ["ENGI_2191", "Three-Phase Distribution Network Analysis", "Steady-state analysis of a balanced three-phase network, including power factor correction."],
-  ["ENGI_2221", "Stress Concentrations", "Analytical and finite element analysis of stresses in an aircraft fuselage window and a notched strip."]
+  ["Miniaturised_antenna", "Miniaturised 2.4 GHz Bluetooth Antenna", "Group project, team of five. The aim was to shrink a 60 × 60 mm patch antenna to fit within 30 × 30 mm while keeping it at 2.4 GHz. The design used a shorting pin and C-shaped slots, tuned in Ansys HFSS. Simulated gain was 0.61 dB, against 1.45 dB for the full-size baseline. The antenna was printed in silver ink, given a milled copper ground plane and tested on a network analyser."],
+  ["Electronics_and_Communications", "Transistor Ladder Filter", "A voltage-controlled audio filter, taken from circuit design through to PCB layout. Four transistor stages give a roll-off of 24 dB per octave. In LTspice, a control voltage of 5 mV to 6 V moved the filter peak from 8 Hz to 19.5 kHz, close to the 20 kHz target. The filter also self-oscillates when the feedback is turned up. The report covers component selection, distortion, noise and power, with simulated consumption of 277 mW."],
+  ["ENGI2181", "Chaotic Oscillator Simulation", "Group project in a team of three. Chua's circuit behaves chaotically: its voltages never settle into a repeating pattern, yet stay within fixed limits. The team built it in LTspice, using LT1351 op-amps to form the nonlinear resistor. A sweep of resistor values showed how the behaviour changes, and 1.2 kΩ was chosen because it gave a clear double scroll pattern. The report relates the shape of that pattern to the circuit's governing equations."],
+  ["ENGI_2191", "Three-Phase Distribution Network Analysis", "Analysis of a three-phase power network with a generator, two transmission lines and four loads. Currents, voltages, power flows and losses were calculated using a per-phase method. One load accounted for over half of the reactive power demand, so a capacitor bank was added beside it. This raised the power factor at that point from 0.74 to 0.96. Losses in the nearest line fell by about 40%, and total line losses fell by 312 W."],
+  ["ENGI_2221", "Stress Concentrations", "A study of how holes and notches raise stress. The first part treats an aircraft fuselage as a pressure vessel and finds a peak stress of 246 MPa at an elliptical window, below the 345 MPa yield stress of a typical fuselage alloy. The second uses finite element simulations of a notched strip. Sharper notches and wider strips gave higher stress concentrations. Strip length stopped mattering once it passed about 1.5 times the width."],
+  ["ENGI1151", "Monte Carlo, Machine Learning and Computer Vision", "Three first-year computing projects in MATLAB and Python. The first used Monte Carlo simulation to test how a truss and a nine-bus power network respond to random changes. The second trained a classifier that read handwritten digits with 89% accuracy, and a PyTorch neural network that predicted song energy from Spotify data. The third used image processing to read the needle of an analogue gauge from video, then adjusted colour filtering to recover missing readings."]
 ];
 
 // Used only if GitHub's file list can't be reached.
@@ -108,7 +115,8 @@ const FALLBACK = [
   "Electronics_and_Communications_Coursework.pdf",
   "GROUP_27_ENGI2181.pdf",
   "PRINGUER_JAMES_joshua__ENGI_2191.pdf",
-  "PRINGUER_JAMES_joshua_ENGI_2221.pdf"
+  "PRINGUER_JAMES_joshua_ENGI_2221.pdf",
+  "PRINGUER-JAMES-joshua_ENGI1151.pdf"
 ];
 
 function show(files) {
